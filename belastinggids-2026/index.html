@@ -2,6 +2,7 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Belastinggids Frankrijk 2026</title>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
@@ -135,14 +136,24 @@ html,body{
   text-align:right;font-weight:500;
 }
 
-/* ── Responsief: smal venster ── */
+/* ── Responsief: smal venster (telefoon) ── */
 @media (max-width:640px){
-  .banner{height:auto;min-height:var(--height);flex-wrap:wrap}
-  .stamp{width:100%;flex-direction:row;gap:10px;padding:8px;min-height:46px}
-  .stamp-year{font-size:24px}
-  .stamp-sub{margin-top:0;text-align:left}
-  .content{order:3;width:100%}
-  .cta-wrap{order:2;width:auto;padding:8px;justify-content:flex-end;flex:1}
+  html,body{overflow-x:hidden;overflow-y:auto}
+  .banner{height:auto;min-height:var(--height);flex-wrap:wrap;max-width:100%}
+  .stamp{width:100%;flex-direction:row;flex-wrap:wrap;gap:4px 10px;padding:10px 12px;min-height:56px}
+  .stamp-label{font-size:16px;margin-bottom:0;opacity:0.9}
+  .stamp-year{font-size:28px}
+  .stamp-sub{margin-top:0;text-align:left;font-size:16px}
+  .content{order:3;flex:1 1 100%;width:100%;padding:12px 14px}
+  .title{font-size:18px;margin-bottom:6px}
+  .subtitle{font-size:16px;line-height:1.5;margin-bottom:10px}
+  .chips{gap:8px}
+  .chip{font-size:16px;padding:6px 12px;border-radius:14px;min-height:36px}
+  .cta-wrap{order:2;flex:1 1 100%;width:100%;padding:12px 14px 0;align-items:flex-end;justify-content:center}
+  .cta-btn{font-size:16px;min-height:44px;display:inline-flex;align-items:center;padding:8px 16px;white-space:normal;text-align:center}
+  .cta-sub{font-size:16px;opacity:0.9;color:rgba(128,0,0,0.8)}
+  #tweaks{width:calc(100vw - 24px);max-width:260px}
+  #tweaks label,#tweaks input,#tweaks select{font-size:16px !important}
 }
 
 /* ── Tweaks panel ── */
@@ -298,8 +309,14 @@ function apply(){
     $('height-badge').textContent = state.height + ' px';
   }
   // inform embedding host that iframe height changed
-  try{window.parent.postMessage({iframeHeight: state.height + 2},'*')}catch(e){}
+  postHeight();
 }
+function postHeight(){
+  const mobiel = window.matchMedia('(max-width:640px)').matches;
+  const hoogte = mobiel ? banner.offsetHeight + 2 : state.height + 2;
+  try{window.parent.postMessage({iframeHeight: hoogte},'*')}catch(e){}
+}
+window.addEventListener('resize', postHeight);
 apply();
 
 // ── Tweaks protocol ──
