@@ -15,10 +15,10 @@ Geen eigen site. Het script van globe-loader wordt volgens de README via jsDeliv
 - README.md: catalogus (noemt alleen globe-loader; belastinggids-2026 en cc-banner-220x280 staan er niet in)
 
 ## Techniek
-Plain HTML en JavaScript, geen build, geen package.json. Webcomponents met Shadow DOM. Lettertypen Poppins en Mulish via Google Fonts.
+Plain HTML en JavaScript, geen build, geen package.json. Webcomponents met Shadow DOM. Lettertypen Poppins en Mulish zelf gehost in belastinggids-2026/fonts (sinds 14-12-2026 geen verzoek naar Google).
 
 ## Externe diensten en namen van omgevingsvariabelen
-jsDelivr (levering van het script), Google Fonts. Geen omgevingsvariabelen.
+jsDelivr (levering van het script). Geen omgevingsvariabelen.
 
 ## Hoe het live gaat
 Via jsDelivr rechtstreeks uit GitHub (tak main), of door de map te kopiëren naar een tool (README.md).
